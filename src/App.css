@@ -1,0 +1,584 @@
+
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  scrollbar-width: none; 
+  -ms-overflow-style: none;  
+  overflow-y: scroll; 
+}
+
+body::-webkit-scrollbar, 
+html::-webkit-scrollbar {
+  display: none; 
+}
+
+.scroll-wrapper {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+.next-page {
+  width: 100vw;
+  height: 100vh;
+  background-color: #cce6ff; 
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.next-page::-webkit-scrollbar {
+  display: none;
+}
+
+
+.bg-section {
+  width: 100%;
+  height: 100vh;
+  background-image: url('./assets/bg1.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: transform 1.2s ease;
+}
+.bg-animate {
+  transform: scale(1.1);
+}
+
+
+.center-image {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 30vw;
+  max-width: 280px;
+  filter: drop-shadow(0 0 15px gold);
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.show-exilir {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hide-exilir {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+
+
+.popup-image {
+  position: absolute;
+  bottom: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-height: 30vh;
+  opacity: 0;
+  transition: all 1s ease-in-out;
+}
+.show-popup {
+  bottom: 0;
+  opacity: 1;
+}
+.hide-popup {
+  bottom: -100%;
+  opacity: 0;
+}
+
+
+.man-image {
+  position: absolute;
+  bottom: -100%;
+  left: 50%;
+  transform: translate(-50%, 0) scale(0.9);
+  opacity: 0;
+  transition: all 1s ease-in-out;
+  width: 20vw;
+  max-width: 200px;
+  max-height: 35vh;
+}
+.show-man {
+  bottom: 3.6vh; 
+  opacity: 1;
+  animation: fadeInMan 1s ease-out forwards;
+}
+
+.hide-man {
+  bottom: -100%;
+  opacity: 0;
+}
+
+@keyframes fadeInMan {
+  from {
+    transform: translate(-50%, 20%) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  .center-image {
+    width: 40vw;
+  }
+
+  .popup-image {
+    max-height: 35vh;
+  }
+
+  .man-image {
+    width: 30vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .center-image {
+    width: 50vw;
+  }
+
+  .popup-image {
+    max-height: 40vh;
+  }
+
+  .man-image {
+    width: 35vw;
+  }
+}
+
+.parallax-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #111;  
+  scroll-behavior: smooth; 
+}
+
+
+.bg2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 83%;
+  object-fit: cover;
+  z-index: 1;  
+  
+}
+
+
+.pine {
+  position: absolute;
+  bottom: 20%;
+  left: 0;
+  width: 200%;
+  height: 40vh;
+  display: flex;
+  z-index: 2;  
+  animation: scrollRight 20s linear infinite;  
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pine-img {
+  width: 50%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.path {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 63%;
+  display: flex;
+  z-index: 3;  
+  animation: scrollRight 20s linear infinite;  
+  overflow: hidden;
+}
+
+.path-img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.monster-run,
+.warrior-run {
+  position: absolute;
+  bottom: 15%;  
+  height: 40vh !important;  
+  width: auto;  
+  z-index: 10;  
+  pointer-events: none;  
+  will-change: transform;
+}
+
+
+.monster-run {
+  left: -15vw;
+  animation: monsterEnter 2s ease-out forwards, runRight 20s linear infinite;
+  animation-delay: 0s;  
+}
+
+
+.warrior-run {
+  left: -10vw;
+  animation: runRight 20s linear infinite;
+  animation-delay: 3s;  
+}
+
+
+.final-image {
+  position: absolute;
+  left: -50%;
+  bottom: 10%;
+  width: 20%;
+  height: auto;
+  z-index: 10;  
+  animation: appearFromLeft 2s forwards;
+}
+
+
+
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%); 
+  }
+  100% {
+    transform: translateX(0); 
+  }
+}
+
+
+
+@keyframes monsterEnter {
+  0% {
+    transform: translateX(0) rotate(-45deg); 
+  }
+  50% {
+    transform: translateX(50vw) rotate(20deg); 
+  }
+  100% {
+    transform: translateX(100vw) rotate(0deg); 
+  }
+}
+
+
+@keyframes runRight {
+  0% {
+    left: -20vw;  
+    transform: rotate(0deg);  
+  }
+  10% {
+    transform: rotate(5deg);  
+  }
+  20% {
+    left: 20vw;  
+    transform: rotate(-5deg);  
+  }
+  30% {
+    left: 40vw;
+    transform: rotate(10deg);  
+  }
+  50% {
+    left: 60vw;
+    transform: rotate(0deg);  
+  }
+  70% {
+    left: 80vw;
+    transform: rotate(-5deg);  
+  }
+  100% {
+    left: 120vw;  
+    transform: rotate(5deg);  
+  }
+}
+
+
+@keyframes appearFromLeft {
+  0% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .monster-run,
+  .warrior-run {
+    height: 8vh;  
+  }
+
+  .pine-img,
+  .path-img {
+    width: 50%;  
+  }
+}
+
+@media (max-width: 480px) {
+  .monster-run,
+  .warrior-run {
+    height: 7vh;  
+  }
+
+  .pine-img,
+  .path-img {
+    width: 50%;  
+  }
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.warrior-run {
+  left: -10vw;
+  animation: chaseAttackAndRun 8s linear infinite; 
+}
+
+
+.monster-run {
+  left: -15vw;
+  animation: reactFallAndVanish 8s linear forwards, vanishAfterFall 1s linear forwards; 
+}
+
+
+
+
+@keyframes chaseAttackAndRun {
+  0% {
+    left: -10vw; 
+  }
+  40% {
+    left: 30vw; 
+  }
+  60% {
+    left: 38vw; 
+  }
+  80% {
+    left: 38vw; 
+  }
+  100% {
+    left: 120vw; 
+  }
+}
+
+
+@keyframes reactFallAndVanish {
+  0% {
+    left: 10vw; 
+  }
+  40% {
+    left: 35vw; 
+  }
+  60% {
+    left: 45vw; 
+    transform: rotate(10deg); 
+  }
+  80% {
+    transform: rotate(-90deg) translateY(50px); 
+    left: 55vw; 
+    opacity: 0.8; 
+  }
+  90% {
+    transform: rotate(-90deg) translateY(100px); 
+    left: 65vw; 
+    opacity: 0.5; 
+  }
+  100% {
+    opacity: 0; 
+    visibility: hidden; 
+  }
+}
+
+
+@keyframes vanishAfterFall {
+  0% {
+    visibility: visible; 
+  }
+  100% {
+    visibility: visible; 
+  }
+}
+
+.animation-start .warrior-run {
+  animation: chaseAttackAndRun 8s linear infinite; 
+}
+
+.animation-start .monster-run {
+  animation: reactFallAndVanish 8s linear forwards, vanishAfterFall 1s linear forwards, reappearFromLeft 10s linear infinite; /* Monster's animation */
+}
+
+
+
+@keyframes reactFallAndVanish {
+  0% {
+    left: 10vw; 
+  }
+  40% {
+    left: 35vw; 
+  }
+  60% {
+    left: 45vw; 
+    transform: rotate(10deg); 
+  }
+  80% {
+    transform: rotate(-90deg) translateY(50px); 
+    left: 55vw; 
+    opacity: 0.8; 
+  }
+  90% {
+    transform: rotate(-90deg) translateY(100px); 
+    left: 65vw; 
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0; 
+    visibility: hidden; 
+    left: 10vw;
+  }
+}
+
+
+@keyframes vanishAfterFall {
+  0% {
+    visibility: visible; 
+  }
+  100% {
+    visibility: visible; 
+  }
+}
+
+
+@keyframes reappearFromLeft {
+  0% {
+    visibility: visible;
+    transform: translateX(-150%); 
+  }
+  100% {
+    visibility: visible;
+    transform: translateX(0); 
+  }
+}
+
+@keyframes restartMonster {
+  0% {
+    left: 10vw; 
+    visibility: visible; 
+    opacity: 1;
+    transform: rotate(0); 
+  }
+  100% {
+    left: 10vw; 
+    visibility: visible; 
+    opacity: 1; 
+    transform: rotate(0); 
+  }
+}
+.monster-run {
+  position: absolute;
+  bottom: 15%;
+  height: 40vh !important;
+  width: auto;
+  z-index: 10;
+  left: -15vw;
+  animation: monsterCycle 16s linear infinite;
+}
+@keyframes monsterCycle {
+  0% {
+    left: -15vw;
+    opacity: 1;
+    transform: rotate(0deg);
+    visibility: visible;
+  }
+  10% {
+    left: 10vw; 
+    transform: rotate(0deg);
+  }
+  25% {
+    left: 35vw; 
+  }
+  35% {
+    left: 45vw;
+    transform: rotate(10deg);
+  }
+  50% {
+    left: 55vw;
+    transform: rotate(-90deg) translateY(50px);
+    opacity: 0.8;
+  }
+  60% {
+    left: 65vw;
+    transform: rotate(-90deg) translateY(100px);
+    opacity: 0.3;
+  }
+  70% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  80% {
+    left: -15vw;
+    opacity: 0;
+    visibility: hidden;
+    transform: rotate(0deg) translateY(0);
+  }
+  100% {
+    left: -15vw;
+    opacity: 1;
+    visibility: visible;
+    transform: rotate(0deg);
+  }
+}
+@keyframes chaseAttackAndRun {
+  0% {
+    left: -10vw;
+    transform: rotate(0deg); 
+  }
+  40% {
+    left: 30vw;
+    transform: rotate(0deg); 
+  }
+  50% {
+    left: 34vw;
+    transform: rotate(15deg); 
+  }
+  60% {
+    left: 38vw;
+    transform: rotate(0deg); 
+  }
+  80% {
+    left: 38vw;
+    transform: rotate(0deg); 
+  }
+  100% {
+    left: 120vw;
+    transform: rotate(0deg); 
+  }
+}
+.warrior-run {
+  transition: transform 0.3s ease-in-out;
+}
+
+
